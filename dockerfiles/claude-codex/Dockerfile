@@ -73,7 +73,8 @@ COPY --from=go_builder /usr/local/go /usr/local/go
 
 ADD ./exec_user.sh /usr/local/bin/exec_user.sh
 ADD ./setup_skills.sh /usr/local/bin/setup_skills.sh
-RUN chmod +x /usr/local/bin/exec_user.sh /usr/local/bin/setup_skills.sh
+ADD ./setup_ecc.sh /usr/local/bin/setup_ecc.sh
+RUN chmod +x /usr/local/bin/exec_user.sh /usr/local/bin/setup_skills.sh /usr/local/bin/setup_ecc.sh
 
 # Version-controlled coding-knowhow skills (Agent Skills / SKILL.md format).
 # Baked in as the read-only source of truth; setup_skills.sh links these into
