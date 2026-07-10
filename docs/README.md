@@ -50,3 +50,7 @@ dockerfiles
 * 詳細・無効化方法は [標準skills (plugins)](./claude-codex/skills.md) を参照
 * coding のノウハウを書き溜める [coding-knowhow skills](./claude-codex/coding-skills.md) の置き場所も用意しています
 
+## macOSでDockerの代わりにapple/containerを使いたい場合
+
+[apple/containerでの検証メモ](./apple-container.md) を参照
+

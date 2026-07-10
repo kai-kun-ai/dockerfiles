@@ -375,7 +375,7 @@ build: check_health check_target $(PATH_MTX)$(IMG_TGT).$(builder).$(VERSION) ## 
 .PHONY: pull
 pull: check_health check_target
 ifeq ($(USE_LOCALIMG), )
-	docker pull $(builder)/$(IMG_TGT):$(tag_opt) || :
+	$(D) pull $(builder)/$(IMG_TGT):$(tag_opt) || :
 endif
 
 .PHONY: start
@@ -421,7 +421,7 @@ stop: check_health check_target ## Force stop the target docker container.
 
 .PHONY: clean
 clean: check_health check_target ## Remove the target dokcer image.
-	$(D) rmi -f $(shell docker images --filter "reference=$(builder)/$(IMG_TGT)" -q) && \
+	$(D) rmi -f $(shell $(D) images --filter "reference=$(builder)/$(IMG_TGT)" -q) && \
 	rm $(PATH_MTX)$(IMG_TGT).$(builder)*
 
 .PHONY: allclean
@@ -445,7 +445,7 @@ allrmo: ## [[Powerful Option]] Cleanup **ALL** docker object
 .PHONY: check_health
 check_health:
 	@$(D) version > /dev/null || (echo "[Makefile Killing]: cannot running this script. Cannot connect to docker daemon."; exit 1)
-	$(eval CONTAINER_ID?=$$(shell docker ps -aq -f name="$(NAME)"))
+	$(eval CONTAINER_ID?=$$(shell $(D) ps -aq -f name="$(NAME)"))
 
 .PHONY: check_target
 check_target:
